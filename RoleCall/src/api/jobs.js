@@ -59,3 +59,12 @@ export async function getJob(id) {
   const job = await apiRequest(`/api/jobs/${id}`, { skipAuth: true })
   return mapJob(job)
 }
+
+export async function getMyJobs({ page = 0, size = 20 } = {}) {
+  const params = new URLSearchParams({ page: String(page), size: String(size) })
+  const data = await apiRequest(`/api/jobs/mine?${params.toString()}`)
+  return {
+    ...data,
+    content: data.content.map(mapJob),
+  }
+}

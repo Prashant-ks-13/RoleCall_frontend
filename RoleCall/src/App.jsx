@@ -8,6 +8,7 @@ import Login from './pages/Login'
 import SignUp from './pages/SignUp'
 import AddJob from './pages/AddJob'
 import PaymentCallback from './pages/PaymentCallback'
+import Profile from './pages/Profile'
 import NotFound from './pages/NotFound'
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
         <Route path="signup" element={<SignUp />} />
         <Route path="add-job" element={<AddJob />} />
         <Route path="payments/callback" element={<PaymentCallback />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
