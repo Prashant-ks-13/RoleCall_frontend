@@ -35,16 +35,16 @@ function Login() {
 
   return (
     <section className="flex flex-col items-center px-6 py-16">
-      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-lg">
-        <h1 className="text-center text-3xl font-bold text-gray-800">
+      <div className="w-full max-w-md rounded-xl bg-white p-8 shadow-lg dark:bg-gray-800">
+        <h1 className="text-center text-3xl font-bold text-gray-800 dark:text-gray-100">
           Log In
         </h1>
-        <p className="mt-2 text-center text-gray-600">
+        <p className="mt-2 text-center text-gray-600 dark:text-gray-400">
           Welcome back. Enter your details to continue.
         </p>
 
         {error && (
-          <div className="mt-4 rounded-md bg-red-50 px-4 py-2 text-sm text-red-700">
+          <div className="mt-4 rounded-md bg-red-50 px-4 py-2 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-400">
             {error}
           </div>
         )}
@@ -53,7 +53,7 @@ function Login() {
           <div>
             <label
               htmlFor="email"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Email
             </label>
@@ -65,14 +65,14 @@ function Login() {
               value={form.email}
               onChange={handleChange}
               placeholder="you@example.com"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-mist-500 focus:outline-none"
+              className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-mist-500 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Password
             </label>
@@ -84,7 +84,7 @@ function Login() {
               value={form.password}
               onChange={handleChange}
               placeholder="••••••••"
-              className="w-full rounded-md border border-gray-300 px-3 py-2 focus:border-mist-500 focus:outline-none"
+              className="w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-gray-900 focus:border-mist-500 focus:outline-none dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100"
             />
           </div>
 
@@ -97,9 +97,9 @@ function Login() {
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-gray-600 dark:text-gray-400">
           Don't have an account?{' '}
-          <NavLink to="/signup" className="font-medium text-mist-600">
+          <NavLink to="/signup" className="font-medium text-mist-600 dark:text-mist-300">
             Sign up
           </NavLink>
         </p>

@@ -41,7 +41,7 @@ function ProfileCard() {
       : 'Job Seeker')
 
   return (
-    <div className="flex h-full flex-col items-center justify-center gap-2 rounded-2xl bg-sky-100 p-4 text-center shadow-2xl">
+    <div className="animate-fade-in flex h-full flex-col items-center justify-center gap-2 rounded-2xl bg-sky-100 p-4 text-center shadow-2xl">
       {user.avatarUrl ? (
         <img
           src={user.avatarUrl}
