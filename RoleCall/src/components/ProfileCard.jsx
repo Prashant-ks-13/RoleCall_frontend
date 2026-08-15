@@ -55,6 +55,12 @@ function ProfileCard() {
       )}
       <p className="font-bold text-gray-800">{displayName}</p>
       <p className="text-sm text-gray-600">{title}</p>
+      <NavLink
+        to="/profile"
+        className="text-xs font-medium text-mist-600 no-underline hover:underline"
+      >
+        View Profile
+      </NavLink>
     </div>
   )
 }
