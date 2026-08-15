@@ -179,6 +179,12 @@ function JobDetail() {
 
           {isOwner && (
             <div className="flex flex-col items-center gap-2 text-center">
+              <NavLink
+                to={`/jobs/${jobId}/applicants`}
+                className="rounded-md border border-mist-500 px-5 py-2 text-sm font-medium text-mist-600 no-underline hover:bg-mist-50"
+              >
+                View Applicants ({job.applicantCount})
+              </NavLink>
               {job.status === 'FEATURED' ? (
                 <p className="text-sm text-gray-600">
                   This listing is already featured.
