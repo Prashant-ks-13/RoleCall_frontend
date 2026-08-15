@@ -54,3 +54,8 @@ export async function fetchJobs({ search = '', page = 0, size = 9 } = {}) {
 export function createJob(job) {
   return apiRequest('/api/jobs', { method: 'POST', body: job })
 }
+
+export async function getJob(id) {
+  const job = await apiRequest(`/api/jobs/${id}`, { skipAuth: true })
+  return mapJob(job)
+}
