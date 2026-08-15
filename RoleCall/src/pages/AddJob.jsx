@@ -1,7 +1,8 @@
 import { useState } from 'react'
+import { NavLink } from 'react-router-dom'
+import { useAuth } from '../context/useAuth'
+import { createJob, JOB_TYPE_OPTIONS, ARRANGEMENT_OPTIONS } from '../api/jobs'
 
-const JOB_TYPES = ['Full-Time', 'Part-Time', 'Contract', 'Internship']
-const WORK_ARRANGEMENTS = ['On-site', 'Remote', 'Hybrid']
 const EXPERIENCE_LEVELS = [
   '0-2 years',
   '2-4 years',
@@ -16,8 +17,8 @@ const INITIAL_FORM = {
   company: '',
   location: '',
   type: '',
-  workArrangement: '',
-  experience: '',
+  arrangement: '',
+  experienceLevel: '',
   salaryMin: '',
   salaryMax: '',
   description: '',
@@ -44,12 +45,12 @@ function validate(form) {
     errors.type = 'Select a job type.'
   }
 
-  if (!form.workArrangement) {
-    errors.workArrangement = 'Select a work arrangement.'
+  if (!form.arrangement) {
+    errors.arrangement = 'Select a work arrangement.'
   }
 
-  if (!form.experience) {
-    errors.experience = 'Select an experience level.'
+  if (!form.experienceLevel) {
+    errors.experienceLevel = 'Select an experience level.'
   }
 
   const min = Number(form.salaryMin)
@@ -90,25 +91,78 @@ function fieldClass(hasError) {
 }
 
 function AddJob() {
+  const { user, isLoading } = useAuth()
   const [form, setForm] = useState(INITIAL_FORM)
   const [errors, setErrors] = useState({})
   const [submitted, setSubmitted] = useState(false)
+  const [submitError, setSubmitError] = useState('')
+  const [isSubmitting, setIsSubmitting] = useState(false)
 
   const handleChange = (event) => {
     const { name, value } = event.target
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
     const validationErrors = validate(form)
     setErrors(validationErrors)
     setSubmitted(false)
+    setSubmitError('')
 
-    if (Object.keys(validationErrors).length === 0) {
+    if (Object.keys(validationErrors).length > 0) return
+
+    setIsSubmitting(true)
+    try {
+      await createJob({
+        title: form.title.trim(),
+        company: form.company.trim(),
+        location: form.location.trim(),
+        type: form.type,
+        arrangement: form.arrangement,
+        experienceLevel: form.experienceLevel,
+        salaryMin: Number(form.salaryMin),
+        salaryMax: Number(form.salaryMax),
+        description: form.description.trim(),
+      })
       setSubmitted(true)
       setForm(INITIAL_FORM)
+    } catch {
+      setSubmitError("Couldn't post this job right now. Please try again.")
+    } finally {
+      setIsSubmitting(false)
     }
+  }
+
+  if (isLoading) {
+    return null
+  }
+
+  if (!user) {
+    return (
+      <section className="flex flex-col items-center gap-4 px-6 py-16 text-center">
+        <h1 className="text-3xl font-bold text-gray-800">Post a Job</h1>
+        <p className="text-gray-600">Log in as an employer to post a job.</p>
+        <NavLink
+          to="/login"
+          className="rounded-md bg-mist-500 px-5 py-2.5 font-medium text-white no-underline hover:bg-mist-600"
+        >
+          Log In
+        </NavLink>
+      </section>
+    )
+  }
+
+  if (user.role !== 'EMPLOYER') {
+    return (
+      <section className="flex flex-col items-center gap-4 px-6 py-16 text-center">
+        <h1 className="text-3xl font-bold text-gray-800">Post a Job</h1>
+        <p className="text-gray-600">
+          Only employer accounts can post jobs. You're logged in as a job
+          seeker.
+        </p>
+      </section>
+    )
   }
 
   return (
@@ -124,6 +178,11 @@ function AddJob() {
         {submitted && (
           <div className="mt-6 rounded-md bg-green-50 px-4 py-3 text-sm text-green-700">
             Your job has been posted successfully.
+          </div>
+        )}
+        {submitError && (
+          <div className="mt-6 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
+            {submitError}
           </div>
         )}
 
@@ -216,9 +275,9 @@ function AddJob() {
                 className={fieldClass(errors.type)}
               >
                 <option value="">Select job type</option>
-                {JOB_TYPES.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+                {JOB_TYPE_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
                   </option>
                 ))}
               </select>
@@ -229,29 +288,29 @@ function AddJob() {
 
             <div>
               <label
-                htmlFor="workArrangement"
+                htmlFor="arrangement"
                 className="mb-1 block text-sm font-medium text-gray-700"
               >
                 Work Arrangement
               </label>
               <select
-                id="workArrangement"
-                name="workArrangement"
+                id="arrangement"
+                name="arrangement"
                 required
-                value={form.workArrangement}
+                value={form.arrangement}
                 onChange={handleChange}
-                className={fieldClass(errors.workArrangement)}
+                className={fieldClass(errors.arrangement)}
               >
                 <option value="">Select arrangement</option>
-                {WORK_ARRANGEMENTS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+                {ARRANGEMENT_OPTIONS.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
                   </option>
                 ))}
               </select>
-              {errors.workArrangement && (
+              {errors.arrangement && (
                 <p className="mt-1 text-sm text-red-600">
-                  {errors.workArrangement}
+                  {errors.arrangement}
                 </p>
               )}
             </div>
@@ -259,18 +318,18 @@ function AddJob() {
 
           <div>
             <label
-              htmlFor="experience"
+              htmlFor="experienceLevel"
               className="mb-1 block text-sm font-medium text-gray-700"
             >
               Experience Level
             </label>
             <select
-              id="experience"
-              name="experience"
+              id="experienceLevel"
+              name="experienceLevel"
               required
-              value={form.experience}
+              value={form.experienceLevel}
               onChange={handleChange}
-              className={fieldClass(errors.experience)}
+              className={fieldClass(errors.experienceLevel)}
             >
               <option value="">Select experience level</option>
               {EXPERIENCE_LEVELS.map((option) => (
@@ -279,8 +338,10 @@ function AddJob() {
                 </option>
               ))}
             </select>
-            {errors.experience && (
-              <p className="mt-1 text-sm text-red-600">{errors.experience}</p>
+            {errors.experienceLevel && (
+              <p className="mt-1 text-sm text-red-600">
+                {errors.experienceLevel}
+              </p>
             )}
           </div>
 
@@ -365,9 +426,10 @@ function AddJob() {
 
           <button
             type="submit"
-            className="mt-2 rounded-md bg-mist-500 px-4 py-2.5 font-medium text-white hover:bg-mist-600"
+            disabled={isSubmitting}
+            className="mt-2 rounded-md bg-mist-500 px-4 py-2.5 font-medium text-white hover:bg-mist-600 disabled:opacity-60"
           >
-            Post Job
+            {isSubmitting ? 'Posting...' : 'Post Job'}
           </button>
         </form>
       </div>

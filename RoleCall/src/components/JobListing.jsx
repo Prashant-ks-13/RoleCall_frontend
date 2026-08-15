@@ -15,7 +15,9 @@ const JobListing = ({ job }) => {
     <div className='bg-mist-100 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-200 relative'>
       <div className='p-4'>
         <div className='mb-6'>
-          <div className='text-gray-600 my-2'>{job.type}</div>
+          <div className='text-gray-600 my-2'>
+            {job.typeLabel ?? job.type}
+          </div>
           <div className='flex items-center justify-between'>
             <h3 className='text-xl font-bold'>{job.title}</h3>
             <span className='text-gray-600'>{job.company}</span>
