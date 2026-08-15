@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isSafeUrl } from '../utils/safeUrl'
 
 const GOOGLE_NEWS_RSS =
   'https://news.google.com/rss/search?q=technology&hl=en-US&gl=US&ceid=US:en'
@@ -35,7 +36,7 @@ function TechNews() {
         if (data.status !== 'ok' || !Array.isArray(data.items)) {
           throw new Error('Unexpected response shape')
         }
-        setArticles(data.items.slice(0, 5))
+        setArticles(data.items.filter((item) => isSafeUrl(item.link)).slice(0, 5))
         setStatus('success')
       })
       .catch(() => {

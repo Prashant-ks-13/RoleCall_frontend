@@ -5,6 +5,7 @@ import { getJob } from '../api/jobs'
 import { getApplicationsForJob } from '../api/applications'
 import { getPublicProfile } from '../api/users'
 import { exportToCsv } from '../utils/exportCsv'
+import { isSafeUrl } from '../utils/safeUrl'
 
 function formatDate(iso) {
   return new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' })
@@ -174,7 +175,7 @@ function JobApplicants() {
                     <td className="px-4 py-3 text-gray-400">Not shared</td>
                     <td className="px-4 py-3 text-gray-400">Not shared</td>
                     <td className="px-4 py-3">
-                      {a.resumeSnapshotUrl ? (
+                      {a.resumeSnapshotUrl && isSafeUrl(a.resumeSnapshotUrl) ? (
                         <a
                           href={a.resumeSnapshotUrl}
                           target="_blank"
@@ -183,6 +184,8 @@ function JobApplicants() {
                         >
                           View
                         </a>
+                      ) : a.resumeSnapshotUrl ? (
+                        <span className="text-gray-400">Invalid link</span>
                       ) : (
                         <span className="text-gray-400">Not provided</span>
                       )}

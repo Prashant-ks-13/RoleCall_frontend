@@ -1,5 +1,14 @@
+const FORMULA_TRIGGER = /^[=+\-@\t\r]/
+
 function escapeCsvValue(value) {
-  const str = String(value ?? '')
+  let str = String(value ?? '')
+
+  // Neutralize CSV/formula injection: a leading =, +, -, @, tab, or CR is
+  // interpreted as a formula by Excel/Sheets when the file is opened.
+  if (FORMULA_TRIGGER.test(str)) {
+    str = `'${str}`
+  }
+
   return /[",\n]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str
 }
 
