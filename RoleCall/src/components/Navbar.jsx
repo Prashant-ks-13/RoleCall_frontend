@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { FaSearch } from 'react-icons/fa'
+import { useAuth } from '../context/useAuth'
 import logo from '../assets/images/logo.jpeg'
 
 const NAV_LINKS = [
@@ -38,6 +39,7 @@ function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const navigate = useNavigate()
+  const { user, logout } = useAuth()
 
   const linkClass = ({ isActive }) =>
     isActive
@@ -52,6 +54,12 @@ function Navbar() {
         ? `/jobs?search=${encodeURIComponent(searchTerm.trim())}`
         : '/jobs'
     )
+  }
+
+  const handleLogout = () => {
+    logout()
+    setIsMenuOpen(false)
+    navigate('/')
   }
 
   return (
@@ -93,15 +101,27 @@ function Navbar() {
             >
               Post a Job
             </NavLink>
-            <NavLink to="/login" className="text-white hover:underline">
-              Login
-            </NavLink>
-            <NavLink
-              to="/signup"
-              className="rounded-md bg-white px-3 py-2 font-medium text-mist-700 hover:bg-mist-50"
-            >
-              Sign Up
-            </NavLink>
+            {user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-md border border-white px-3 py-2 text-white hover:bg-white hover:text-mist-700"
+              >
+                Logout
+              </button>
+            ) : (
+              <>
+                <NavLink to="/login" className="text-white hover:underline">
+                  Login
+                </NavLink>
+                <NavLink
+                  to="/signup"
+                  className="rounded-md bg-white px-3 py-2 font-medium text-mist-700 hover:bg-mist-50"
+                >
+                  Sign Up
+                </NavLink>
+              </>
+            )}
           </div>
 
           <button
@@ -156,20 +176,32 @@ function Navbar() {
               >
                 Post a Job
               </NavLink>
-              <NavLink
-                to="/login"
-                onClick={() => setIsMenuOpen(false)}
-                className={linkClass}
-              >
-                Login
-              </NavLink>
-              <NavLink
-                to="/signup"
-                onClick={() => setIsMenuOpen(false)}
-                className={linkClass}
-              >
-                Sign Up
-              </NavLink>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="text-left text-white hover:bg-gray-900 rounded-md px-3 py-2"
+                >
+                  Logout
+                </button>
+              ) : (
+                <>
+                  <NavLink
+                    to="/login"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={linkClass}
+                  >
+                    Login
+                  </NavLink>
+                  <NavLink
+                    to="/signup"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={linkClass}
+                  >
+                    Sign Up
+                  </NavLink>
+                </>
+              )}
             </nav>
           </div>
         )}
