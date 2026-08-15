@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { FaSearch } from 'react-icons/fa'
+import { FaSearch, FaSun, FaMoon } from 'react-icons/fa'
 import { useAuth } from '../context/useAuth'
+import { useTheme } from '../context/useTheme'
 import logo from '../assets/images/logo.jpeg'
 
 const NAV_LINKS = [
@@ -40,6 +41,7 @@ function Navbar() {
   const [searchTerm, setSearchTerm] = useState('')
   const navigate = useNavigate()
   const { user, logout } = useAuth()
+  const { theme, toggleTheme } = useTheme()
 
   const linkClass = ({ isActive }) =>
     isActive
@@ -101,6 +103,14 @@ function Navbar() {
             >
               Post a Job
             </NavLink>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle dark mode"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-mist-600"
+            >
+              {theme === 'dark' ? <FaSun /> : <FaMoon />}
+            </button>
             {user ? (
               <button
                 type="button"
@@ -176,6 +186,14 @@ function Navbar() {
               >
                 Post a Job
               </NavLink>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="flex items-center gap-2 text-left text-white hover:bg-gray-900 rounded-md px-3 py-2"
+              >
+                {theme === 'dark' ? <FaSun /> : <FaMoon />}
+                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              </button>
               {user ? (
                 <button
                   type="button"

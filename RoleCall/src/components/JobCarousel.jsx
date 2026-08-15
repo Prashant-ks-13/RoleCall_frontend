@@ -57,17 +57,19 @@ function JobCarousel() {
   }, [emblaApi, onSelect])
 
   return (
-    <section className="bg-mist-50 px-4 py-10">
+    <section className="bg-mist-50 px-4 py-10 dark:bg-gray-900">
       <div className="container-xl lg:container m-auto">
-        <h2 className="text-3xl font-bold text-mist-600 mb-6 text-center">
+        <h2 className="text-3xl font-bold text-mist-600 mb-6 text-center dark:text-mist-300">
           Recent Jobs
         </h2>
 
         {status === 'loading' && (
-          <p className="text-center text-gray-500">Loading jobs...</p>
+          <p className="text-center text-gray-500 dark:text-gray-400">
+            Loading jobs...
+          </p>
         )}
         {status === 'error' && (
-          <p className="text-center text-gray-500">
+          <p className="text-center text-gray-500 dark:text-gray-400">
             Couldn't load jobs right now. Please check back later.
           </p>
         )}
@@ -92,7 +94,7 @@ function JobCarousel() {
               onClick={scrollPrev}
               disabled={!canScrollPrev}
               aria-label="Previous jobs"
-              className="absolute left-0 top-1/2 flex h-10 w-10 -translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30"
+              className="absolute left-0 top-1/2 flex h-10 w-10 -translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30 dark:bg-gray-800 dark:text-mist-300 dark:hover:bg-gray-700"
             >
               <FaChevronLeft />
             </button>
@@ -101,7 +103,7 @@ function JobCarousel() {
               onClick={scrollNext}
               disabled={!canScrollNext}
               aria-label="Next jobs"
-              className="absolute right-0 top-1/2 flex h-10 w-10 translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30"
+              className="absolute right-0 top-1/2 flex h-10 w-10 translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30 dark:bg-gray-800 dark:text-mist-300 dark:hover:bg-gray-700"
             >
               <FaChevronRight />
             </button>

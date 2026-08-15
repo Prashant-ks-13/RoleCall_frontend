@@ -83,10 +83,10 @@ function validate(form) {
 }
 
 function fieldClass(hasError) {
-  return `w-full rounded-md border px-3 py-2 focus:outline-none ${
+  return `w-full rounded-md border bg-white px-3 py-2 text-gray-900 focus:outline-none dark:bg-gray-700 dark:text-gray-100 ${
     hasError
-      ? 'border-red-400 focus:border-red-500'
-      : 'border-gray-300 focus:border-mist-500'
+      ? 'border-red-400 focus:border-red-500 dark:border-red-500'
+      : 'border-gray-300 focus:border-mist-500 dark:border-gray-600'
   }`
 }
 
@@ -141,8 +141,12 @@ function AddJob() {
   if (!user) {
     return (
       <section className="flex flex-col items-center gap-4 px-6 py-16 text-center">
-        <h1 className="text-3xl font-bold text-gray-800">Post a Job</h1>
-        <p className="text-gray-600">Log in as an employer to post a job.</p>
+        <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
+          Post a Job
+        </h1>
+        <p className="text-gray-600 dark:text-gray-400">
+          Log in as an employer to post a job.
+        </p>
         <NavLink
           to="/login"
           className="rounded-md bg-mist-500 px-5 py-2.5 font-medium text-white no-underline hover:bg-mist-600"
@@ -156,8 +160,10 @@ function AddJob() {
   if (user.role !== 'EMPLOYER') {
     return (
       <section className="flex flex-col items-center gap-4 px-6 py-16 text-center">
-        <h1 className="text-3xl font-bold text-gray-800">Post a Job</h1>
-        <p className="text-gray-600">
+        <h1 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
+          Post a Job
+        </h1>
+        <p className="text-gray-600 dark:text-gray-400">
           Only employer accounts can post jobs. You're logged in as a job
           seeker.
         </p>
@@ -167,21 +173,21 @@ function AddJob() {
 
   return (
     <section className="flex flex-col items-center px-6 py-16">
-      <div className="w-full max-w-2xl rounded-xl bg-white p-8 shadow-lg">
-        <h1 className="text-center text-3xl font-bold text-gray-800">
+      <div className="w-full max-w-2xl rounded-xl bg-white p-8 shadow-lg dark:bg-gray-800">
+        <h1 className="text-center text-3xl font-bold text-gray-800 dark:text-gray-100">
           Post a Job
         </h1>
-        <p className="mt-2 text-center text-gray-600">
+        <p className="mt-2 text-center text-gray-600 dark:text-gray-400">
           Fill in the details below to list your opening.
         </p>
 
         {submitted && (
-          <div className="mt-6 rounded-md bg-green-50 px-4 py-3 text-sm text-green-700">
+          <div className="mt-6 rounded-md bg-green-50 px-4 py-3 text-sm text-green-700 dark:bg-green-500/10 dark:text-green-400">
             Your job has been posted successfully.
           </div>
         )}
         {submitError && (
-          <div className="mt-6 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mt-6 rounded-md bg-red-50 px-4 py-3 text-sm text-red-700 dark:bg-red-500/10 dark:text-red-400">
             {submitError}
           </div>
         )}
@@ -194,7 +200,7 @@ function AddJob() {
           <div>
             <label
               htmlFor="title"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Job Title
             </label>
@@ -210,14 +216,14 @@ function AddJob() {
               className={fieldClass(errors.title)}
             />
             {errors.title && (
-              <p className="mt-1 text-sm text-red-600">{errors.title}</p>
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.title}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="company"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Company Name
             </label>
@@ -232,14 +238,14 @@ function AddJob() {
               className={fieldClass(errors.company)}
             />
             {errors.company && (
-              <p className="mt-1 text-sm text-red-600">{errors.company}</p>
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.company}</p>
             )}
           </div>
 
           <div>
             <label
               htmlFor="location"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Location
             </label>
@@ -254,7 +260,7 @@ function AddJob() {
               className={fieldClass(errors.location)}
             />
             {errors.location && (
-              <p className="mt-1 text-sm text-red-600">{errors.location}</p>
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.location}</p>
             )}
           </div>
 
@@ -262,7 +268,7 @@ function AddJob() {
             <div>
               <label
                 htmlFor="type"
-                className="mb-1 block text-sm font-medium text-gray-700"
+                className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 Job Type
               </label>
@@ -282,14 +288,14 @@ function AddJob() {
                 ))}
               </select>
               {errors.type && (
-                <p className="mt-1 text-sm text-red-600">{errors.type}</p>
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">{errors.type}</p>
               )}
             </div>
 
             <div>
               <label
                 htmlFor="arrangement"
-                className="mb-1 block text-sm font-medium text-gray-700"
+                className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 Work Arrangement
               </label>
@@ -309,7 +315,7 @@ function AddJob() {
                 ))}
               </select>
               {errors.arrangement && (
-                <p className="mt-1 text-sm text-red-600">
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                   {errors.arrangement}
                 </p>
               )}
@@ -319,7 +325,7 @@ function AddJob() {
           <div>
             <label
               htmlFor="experienceLevel"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Experience Level
             </label>
@@ -339,7 +345,7 @@ function AddJob() {
               ))}
             </select>
             {errors.experienceLevel && (
-              <p className="mt-1 text-sm text-red-600">
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                 {errors.experienceLevel}
               </p>
             )}
@@ -349,7 +355,7 @@ function AddJob() {
             <div>
               <label
                 htmlFor="salaryMin"
-                className="mb-1 block text-sm font-medium text-gray-700"
+                className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 Minimum Salary ($)
               </label>
@@ -366,7 +372,7 @@ function AddJob() {
                 className={fieldClass(errors.salaryMin)}
               />
               {errors.salaryMin && (
-                <p className="mt-1 text-sm text-red-600">
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                   {errors.salaryMin}
                 </p>
               )}
@@ -375,7 +381,7 @@ function AddJob() {
             <div>
               <label
                 htmlFor="salaryMax"
-                className="mb-1 block text-sm font-medium text-gray-700"
+                className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
               >
                 Maximum Salary ($)
               </label>
@@ -392,7 +398,7 @@ function AddJob() {
                 className={fieldClass(errors.salaryMax)}
               />
               {errors.salaryMax && (
-                <p className="mt-1 text-sm text-red-600">
+                <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                   {errors.salaryMax}
                 </p>
               )}
@@ -402,7 +408,7 @@ function AddJob() {
           <div>
             <label
               htmlFor="description"
-              className="mb-1 block text-sm font-medium text-gray-700"
+              className="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Job Description
             </label>
@@ -418,7 +424,7 @@ function AddJob() {
               className={fieldClass(errors.description)}
             />
             {errors.description && (
-              <p className="mt-1 text-sm text-red-600">
+              <p className="mt-1 text-sm text-red-600 dark:text-red-400">
                 {errors.description}
               </p>
             )}

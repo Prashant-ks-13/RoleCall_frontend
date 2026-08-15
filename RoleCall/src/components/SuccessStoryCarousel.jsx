@@ -64,7 +64,7 @@ function SuccessStoryCarousel() {
         onClick={scrollPrev}
         disabled={!canScrollPrev}
         aria-label="Previous success stories"
-        className="absolute left-0 top-1/2 flex h-10 w-10 -translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30"
+        className="absolute left-0 top-1/2 flex h-10 w-10 -translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30 dark:bg-gray-800 dark:text-mist-300 dark:hover:bg-gray-700"
       >
         <FaChevronLeft />
       </button>
@@ -73,7 +73,7 @@ function SuccessStoryCarousel() {
         onClick={scrollNext}
         disabled={!canScrollNext}
         aria-label="Next success stories"
-        className="absolute right-0 top-1/2 flex h-10 w-10 translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30"
+        className="absolute right-0 top-1/2 flex h-10 w-10 translate-x-4 -translate-y-1/2 items-center justify-center rounded-full bg-white text-mist-600 shadow-md transition hover:bg-mist-50 disabled:opacity-30 dark:bg-gray-800 dark:text-mist-300 dark:hover:bg-gray-700"
       >
         <FaChevronRight />
       </button>

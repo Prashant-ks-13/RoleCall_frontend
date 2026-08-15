@@ -59,19 +59,19 @@ function PaymentCallback() {
     <section className="flex flex-col items-center gap-4 px-6 py-16 text-center">
       {status === 'checking' && (
         <>
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
             Confirming your payment...
           </h1>
-          <p className="text-gray-600">This only takes a few seconds.</p>
+          <p className="text-gray-600 dark:text-gray-400">This only takes a few seconds.</p>
         </>
       )}
 
       {status === 'succeeded' && (
         <>
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
             Payment successful
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-400">
             Your job listing is now featured.
           </p>
         </>
@@ -79,8 +79,8 @@ function PaymentCallback() {
 
       {status === 'failed' && (
         <>
-          <h1 className="text-2xl font-bold text-gray-800">Payment failed</h1>
-          <p className="text-gray-600">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Payment failed</h1>
+          <p className="text-gray-600 dark:text-gray-400">
             Your payment wasn't completed. You can try again from the job's
             page.
           </p>
@@ -89,10 +89,10 @@ function PaymentCallback() {
 
       {status === 'pending' && (
         <>
-          <h1 className="text-2xl font-bold text-gray-800">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">
             Still confirming...
           </h1>
-          <p className="text-gray-600">
+          <p className="text-gray-600 dark:text-gray-400">
             This is taking longer than expected. Check back on the job's
             page in a moment{linkStatus ? ` (Razorpay reports: ${linkStatus})` : ''}.
           </p>
@@ -101,8 +101,8 @@ function PaymentCallback() {
 
       {status === 'unknown' && (
         <>
-          <h1 className="text-2xl font-bold text-gray-800">Payment status</h1>
-          <p className="text-gray-600">
+          <h1 className="text-2xl font-bold text-gray-800 dark:text-gray-100">Payment status</h1>
+          <p className="text-gray-600 dark:text-gray-400">
             {linkStatus
               ? `Razorpay reports this payment as: ${linkStatus}.`
               : "We couldn't determine your payment status from here."}{' '}
