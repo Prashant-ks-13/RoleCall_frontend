@@ -30,7 +30,7 @@ function About() {
 
       <section className="px-6 py-16">
         <div className="mx-auto max-w-3xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-800">
+          <h2 className="mb-10 text-center text-3xl font-bold text-gray-800 dark:text-gray-100">
             The Journey
           </h2>
 
@@ -42,14 +42,16 @@ function About() {
                   <span className="absolute -start-5 flex h-10 w-10 items-center justify-center rounded-full bg-mist-600 text-white shadow-md">
                     <Icon />
                   </span>
-                  <div className="rounded-xl bg-white p-5 shadow-lg">
-                    <span className="text-sm font-semibold uppercase tracking-wide text-mist-600">
+                  <div className="rounded-xl bg-white p-5 shadow-lg dark:bg-gray-800">
+                    <span className="text-sm font-semibold uppercase tracking-wide text-mist-600 dark:text-mist-300">
                       {year}
                     </span>
-                    <h3 className="mt-1 text-xl font-bold text-gray-800">
+                    <h3 className="mt-1 text-xl font-bold text-gray-800 dark:text-gray-100">
                       {title}
                     </h3>
-                    <p className="mt-2 text-gray-600">{description}</p>
+                    <p className="mt-2 text-gray-600 dark:text-gray-400">
+                      {description}
+                    </p>
                   </div>
                 </li>
               )
@@ -58,9 +60,9 @@ function About() {
         </div>
       </section>
 
-      <section className="bg-mist-50 px-6 py-16">
+      <section className="bg-mist-50 px-6 py-16 dark:bg-gray-900">
         <div className="mx-auto max-w-5xl">
-          <h2 className="mb-10 text-center text-3xl font-bold text-gray-800">
+          <h2 className="mb-10 text-center text-3xl font-bold text-gray-800 dark:text-gray-100">
             Success Stories
           </h2>
 
@@ -69,7 +71,7 @@ function About() {
       </section>
 
       <section className="flex flex-col items-center gap-6 px-6 py-16 text-center">
-        <h2 className="text-3xl font-bold text-gray-800">
+        <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-100">
           Ready to write your own story?
         </h2>
         <div className="flex gap-4">
@@ -81,7 +83,7 @@ function About() {
           </NavLink>
           <NavLink
             to="/add-job"
-            className="rounded-md border border-mist-500 px-5 py-2.5 font-medium text-mist-600 no-underline hover:bg-mist-50"
+            className="rounded-md border border-mist-500 px-5 py-2.5 font-medium text-mist-600 no-underline hover:bg-mist-50 dark:text-mist-300 dark:hover:bg-mist-500/10"
           >
             Post a Job
           </NavLink>

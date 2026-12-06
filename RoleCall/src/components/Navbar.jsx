@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { FaSearch } from 'react-icons/fa'
+import { FaSearch, FaSun, FaMoon } from 'react-icons/fa'
+import { useAuth } from '../context/useAuth'
+import { useTheme } from '../context/useTheme'
 import logo from '../assets/images/logo.jpeg'
 
 const NAV_LINKS = [
@@ -38,6 +40,8 @@ function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [searchTerm, setSearchTerm] = useState('')
   const navigate = useNavigate()
+  const { user, logout } = useAuth()
+  const { theme, toggleTheme } = useTheme()
 
   const linkClass = ({ isActive }) =>
     isActive
@@ -52,6 +56,12 @@ function Navbar() {
         ? `/jobs?search=${encodeURIComponent(searchTerm.trim())}`
         : '/jobs'
     )
+  }
+
+  const handleLogout = () => {
+    logout()
+    setIsMenuOpen(false)
+    navigate('/')
   }
 
   return (
@@ -93,15 +103,35 @@ function Navbar() {
             >
               Post a Job
             </NavLink>
-            <NavLink to="/login" className="text-white hover:underline">
-              Login
-            </NavLink>
-            <NavLink
-              to="/signup"
-              className="rounded-md bg-white px-3 py-2 font-medium text-mist-700 hover:bg-mist-50"
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label="Toggle dark mode"
+              className="flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-mist-600"
             >
-              Sign Up
-            </NavLink>
+              {theme === 'dark' ? <FaSun /> : <FaMoon />}
+            </button>
+            {user ? (
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="rounded-md border border-white px-3 py-2 text-white hover:bg-white hover:text-mist-700"
+              >
+                Logout
+              </button>
+            ) : (
+              <>
+                <NavLink to="/login" className="text-white hover:underline">
+                  Login
+                </NavLink>
+                <NavLink
+                  to="/signup"
+                  className="rounded-md bg-white px-3 py-2 font-medium text-mist-700 hover:bg-mist-50"
+                >
+                  Sign Up
+                </NavLink>
+              </>
+            )}
           </div>
 
           <button
@@ -156,20 +186,40 @@ function Navbar() {
               >
                 Post a Job
               </NavLink>
-              <NavLink
-                to="/login"
-                onClick={() => setIsMenuOpen(false)}
-                className={linkClass}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="flex items-center gap-2 text-left text-white hover:bg-gray-900 rounded-md px-3 py-2"
               >
-                Login
-              </NavLink>
-              <NavLink
-                to="/signup"
-                onClick={() => setIsMenuOpen(false)}
-                className={linkClass}
-              >
-                Sign Up
-              </NavLink>
+                {theme === 'dark' ? <FaSun /> : <FaMoon />}
+                {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              </button>
+              {user ? (
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="text-left text-white hover:bg-gray-900 rounded-md px-3 py-2"
+                >
+                  Logout
+                </button>
+              ) : (
+                <>
+                  <NavLink
+                    to="/login"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={linkClass}
+                  >
+                    Login
+                  </NavLink>
+                  <NavLink
+                    to="/signup"
+                    onClick={() => setIsMenuOpen(false)}
+                    className={linkClass}
+                  >
+                    Sign Up
+                  </NavLink>
+                </>
+              )}
             </nav>
           </div>
         )}

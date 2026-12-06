@@ -26,3 +26,8 @@ dist-ssr
 # Local-only docs and data
 CLAUDE.md
 src/data/
+
+# Environment
+.env
+.env.*
+!.env.example

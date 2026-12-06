@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { isSafeUrl } from '../utils/safeUrl'
 
 const GOOGLE_NEWS_RSS =
   'https://news.google.com/rss/search?q=technology&hl=en-US&gl=US&ceid=US:en'
@@ -35,7 +36,7 @@ function TechNews() {
         if (data.status !== 'ok' || !Array.isArray(data.items)) {
           throw new Error('Unexpected response shape')
         }
-        setArticles(data.items.slice(0, 5))
+        setArticles(data.items.filter((item) => isSafeUrl(item.link)).slice(0, 5))
         setStatus('success')
       })
       .catch(() => {
@@ -48,22 +49,24 @@ function TechNews() {
   }, [])
 
   return (
-    <div className="flex h-full flex-col gap-3 rounded-2xl bg-white p-4 shadow-xl">
+    <div className="flex h-full flex-col gap-3 rounded-2xl bg-white p-4 shadow-xl dark:bg-gray-800">
       <div className="flex items-center gap-2">
         <span className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-400 text-sm">
           🔥
         </span>
-        <h2 className="text-lg font-extrabold tracking-tight text-gray-800">
+        <h2 className="text-lg font-extrabold tracking-tight text-gray-800 dark:text-gray-100">
           Latest Tech News
         </h2>
       </div>
 
       {status === 'loading' && (
-        <p className="text-sm text-gray-500">Loading headlines...</p>
+        <p className="text-sm text-gray-500 dark:text-gray-400">
+          Loading headlines...
+        </p>
       )}
 
       {status === 'error' && (
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-gray-500 dark:text-gray-400">
           Couldn't load tech news right now. Please check back later.
         </p>
       )}

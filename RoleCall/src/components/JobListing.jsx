@@ -12,17 +12,19 @@ const JobListing = ({ job }) => {
   }
 
   return (
-    <div className='bg-mist-100 rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-200 relative'>
+    <div className='animate-fade-in bg-mist-100 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-1 transition-all duration-200 relative dark:bg-gray-800'>
       <div className='p-4'>
         <div className='mb-6'>
-          <div className='text-gray-600 my-2'>{job.type}</div>
+          <div className='text-gray-600 my-2 dark:text-gray-400'>
+            {job.typeLabel ?? job.type}
+          </div>
           <div className='flex items-center justify-between'>
-            <h3 className='text-xl font-bold'>{job.title}</h3>
-            <span className='text-gray-600'>{job.company}</span>
+            <h3 className='text-xl font-bold dark:text-gray-100'>{job.title}</h3>
+            <span className='text-gray-600 dark:text-gray-400'>{job.company}</span>
           </div>
         </div>
 
-        <div className='mb-5'>{description}</div>
+        <div className='mb-5 dark:text-gray-300'>{description}</div>
 
         <button
           onClick={() => setShowFullDescription((prevState) => !prevState)}
@@ -33,7 +35,7 @@ const JobListing = ({ job }) => {
 
         <h3 className='text-mist-600 mb-2'>{job.salary} / Year</h3>
 
-        <div className='border border-gray-100 mb-5'></div>
+        <div className='border border-gray-100 mb-5 dark:border-gray-700'></div>
 
         <div className='flex flex-col lg:flex-row justify-between mb-4'>
           <div className='text-orange-700 mb-3'>
